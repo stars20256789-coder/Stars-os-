@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">STARS OS</string>
+    <string name="notification_listener_label">STARS OS Notification Cards</string>
+    <string name="notification_listener_desc">Displays active notifications as stylized cards and triggers optional edge lighting inside STARS OS. Processed locally on device only.</string>
+</resources>

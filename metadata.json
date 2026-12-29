@@ -1,0 +1,6 @@
+{
+  "name": "STARS OS",
+  "description": "A futuristic, customizable Android launcher experience crafted for Realme C21 (RMX3201) with dynamic wallpapers, edge lighting, charging animations, motion gestures, synthesized sounds, and flagship control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
