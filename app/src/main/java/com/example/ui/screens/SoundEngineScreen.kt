@@ -18,13 +18,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.ToggleOn
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Vibration
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -73,14 +73,14 @@ fun SoundEngineScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             GlassCard(cornerRadius = 24.dp) {
-                StarsToggleRow(Icons.Rounded.VolumeUp, "Master Sound Engine", "Zero proprietary sounds — synthesized live", settings.soundMasterEnabled, { v -> onUpdate { it.copy(soundMasterEnabled = v) } })
+                StarsToggleRow(Icons.AutoMirrored.Rounded.VolumeUp, "Master Sound Engine", "Zero proprietary sounds — synthesized live", settings.soundMasterEnabled, { v -> onUpdate { it.copy(soundMasterEnabled = v) } })
                 StarsSliderRow("In-App Effects Volume", "${(settings.soundVolume * 100).toInt()}%", settings.soundVolume, 0.05f..1f, { v -> onUpdate { it.copy(soundVolume = v) } })
                 StarsToggleRow(Icons.Rounded.Vibration, "Haptic Feedback", "Crisp tactile pulses via Vibrator API", settings.hapticsEnabled, { v -> onUpdate { it.copy(hapticsEnabled = v) } })
             }
 
             SectionLabel("Sound Categories & Audition")
             GlassCard(cornerRadius = 24.dp) {
-                SoundCategoryRow(Icons.Rounded.OpenInNew, StarsSound.APP_OPEN, settings.soundAppOpen, { v -> onUpdate { it.copy(soundAppOpen = v) } }, { onPreviewSound(StarsSound.APP_OPEN) })
+                SoundCategoryRow(Icons.AutoMirrored.Rounded.OpenInNew, StarsSound.APP_OPEN, settings.soundAppOpen, { v -> onUpdate { it.copy(soundAppOpen = v) } }, { onPreviewSound(StarsSound.APP_OPEN) })
                 SoundCategoryRow(Icons.Rounded.CloseFullscreen, StarsSound.APP_CLOSE, settings.soundAppClose, { v -> onUpdate { it.copy(soundAppClose = v) } }, { onPreviewSound(StarsSound.APP_CLOSE) })
                 SoundCategoryRow(Icons.Rounded.TouchApp, StarsSound.TOUCH, settings.soundTouch, { v -> onUpdate { it.copy(soundTouch = v) } }, { onPreviewSound(StarsSound.TOUCH) })
                 SoundCategoryRow(Icons.Rounded.ToggleOn, StarsSound.TOGGLE, settings.soundToggle, { v -> onUpdate { it.copy(soundToggle = v) } }, { onPreviewSound(StarsSound.TOGGLE) })

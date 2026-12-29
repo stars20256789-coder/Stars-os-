@@ -33,7 +33,7 @@ import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Waves
 import androidx.compose.material.icons.rounded.Widgets
@@ -164,7 +164,7 @@ fun SettingsScreen(
 
             SectionLabel("6. Sound & Vibration")
             GlassCard(cornerRadius = 22.dp) {
-                StarsNavRow(Icons.Rounded.VolumeUp, "Sound & Haptics Studio", if (settings.soundMasterEnabled) "Active • ${(settings.soundVolume * 100).toInt()}%" else "Muted", "In-App", Color(0xFF38BDF8), onOpenSound)
+                StarsNavRow(Icons.AutoMirrored.Rounded.VolumeUp, "Sound & Haptics Studio", if (settings.soundMasterEnabled) "Active • ${(settings.soundVolume * 100).toInt()}%" else "Muted", "In-App", Color(0xFF38BDF8), onOpenSound)
             }
 
             SectionLabel("7. Control Center")

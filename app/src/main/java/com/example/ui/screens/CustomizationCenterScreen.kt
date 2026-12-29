@@ -23,8 +23,8 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Vibration
-import androidx.compose.material.icons.rounded.ViewSidebar
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.ViewSidebar
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Waves
 import androidx.compose.runtime.Composable
@@ -82,7 +82,7 @@ fun CustomizationCenterScreen(
                 StarsNavRow(Icons.Rounded.Palette, "Theme Engine", "7 presets & custom RGB picker", "In-App", palette.secondary, onOpenThemes)
                 StarsNavRow(Icons.Rounded.Waves, "Edge Lighting Lab", "RGB borders, patterns & side panel", "In-App", Color(0xFF00F5D4), onOpenEdgeLab)
                 StarsNavRow(Icons.Rounded.ControlCamera, "Motion & Gestures", "Shake, tilt parallax & proximity", "In-App", Color(0xFFF59E0B), onOpenMotion)
-                StarsNavRow(Icons.Rounded.VolumeUp, "Sound & Haptics", "Original synthesized chimes", "In-App", Color(0xFF38BDF8), onOpenSound)
+                StarsNavRow(Icons.AutoMirrored.Rounded.VolumeUp, "Sound & Haptics", "Original synthesized chimes", "In-App", Color(0xFF38BDF8), onOpenSound)
                 StarsNavRow(Icons.Rounded.Bolt, "Charging Preview", "4 energy ring themes & effects", "In-App", Color(0xFF22C55E), onOpenCharging)
                 StarsNavRow(Icons.Rounded.Lock, "Lock Screen Preview", "4 animated clocks & BiometricPrompt", "In-App", Color(0xFF818CF8), onOpenLockPreview)
             }
@@ -106,7 +106,7 @@ fun CustomizationCenterScreen(
                     accent = Color(0xFF00F5D4)
                 )
                 StarsToggleRow(
-                    icon = Icons.Rounded.ViewSidebar,
+                    icon = Icons.AutoMirrored.Rounded.ViewSidebar,
                     title = "Smart Side Panel",
                     subtitle = "Quick edge handle for tools & media",
                     checked = settings.sidePanelEnabled,
@@ -138,7 +138,7 @@ fun CustomizationCenterScreen(
                     accent = palette.primary
                 )
                 StarsToggleRow(
-                    icon = Icons.Rounded.VolumeUp,
+                    icon = Icons.AutoMirrored.Rounded.VolumeUp,
                     title = "Custom Sound Engine",
                     subtitle = "Original synthesized UI sounds",
                     checked = settings.soundMasterEnabled,

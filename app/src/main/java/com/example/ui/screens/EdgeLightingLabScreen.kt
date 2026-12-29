@@ -20,7 +20,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.SwapHoriz
-import androidx.compose.material.icons.rounded.ViewSidebar
+import androidx.compose.material.icons.automirrored.rounded.ViewSidebar
 import androidx.compose.material.icons.rounded.Waves
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -127,7 +127,7 @@ fun EdgeLightingLabScreen(
 
             SectionLabel("Smart Side Panel")
             GlassCard(cornerRadius = 24.dp) {
-                StarsToggleRow(Icons.Rounded.ViewSidebar, "Enable Side Panel", "Glowing edge handle on screen border", settings.sidePanelEnabled, { v -> onUpdate { it.copy(sidePanelEnabled = v) } })
+                StarsToggleRow(Icons.AutoMirrored.Rounded.ViewSidebar, "Enable Side Panel", "Glowing edge handle on screen border", settings.sidePanelEnabled, { v -> onUpdate { it.copy(sidePanelEnabled = v) } })
                 StarsToggleRow(Icons.Rounded.SwapHoriz, "Anchor on Right Edge", "Off = Left edge handle", settings.sidePanelRight, { v -> onUpdate { it.copy(sidePanelRight = v) } })
                 StarsToggleRow(Icons.Rounded.Apps, "Quick Tools", "Torch, Volume, Control, Lock, Charge", settings.sidePanelShowTools, { v -> onUpdate { it.copy(sidePanelShowTools = v) } })
                 StarsToggleRow(Icons.Rounded.MusicNote, "Music Controls", "Prev, Play/Pause & Next media keys", settings.sidePanelShowMusic, { v -> onUpdate { it.copy(sidePanelShowMusic = v) } })

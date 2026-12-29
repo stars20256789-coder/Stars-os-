@@ -20,7 +20,7 @@ A futuristic, customizable Android launcher & visual experience built with **Kot
 
 ## Build & Installation
 
-1. Clone this repository and open it in **Android Studio** (AGP 9.x / JDK 17+).
+1. Clone this repository and open it in **Android Studio** (AGP 9.x / JDK 21+).
 2. Build a debug APK:
    ```bash
    ./gradlew :app:assembleDebug
