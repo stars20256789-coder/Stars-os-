@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -20,14 +21,36 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Cache Robolectric & Maven artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gradle/caches/modules-2
+          key: ${{ runner.os }}-m2-robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-m2-robolectric-
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Run unit tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
-
       - name: Assemble debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: |
+          for i in 1 2 3; do
+            ./gradlew :app:assembleDebug --max-workers=2 --stacktrace && break
+            echo "Attempt $i failed (possible transient network/429 error). Retrying in 20s..."
+            sleep 20
+            if [ "$i" -eq 3 ]; then exit 1; fi
+          done
+
+      - name: Run unit tests
+        run: |
+          for i in 1 2 3; do
+            ./gradlew :app:testDebugUnitTest --max-workers=2 --stacktrace && break
+            echo "Attempt $i failed (possible transient network/429 error). Retrying in 20s..."
+            sleep 20
+            if [ "$i" -eq 3 ]; then exit 1; fi
+          done
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
